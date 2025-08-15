@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>updateDetails</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body style="background-color: rgb(182, 248, 247);">
+  
+    <h1 class="h1">Update Details...</h1>
+    <br>
+    <% vaupdate.forEach(update => 
+    { %>
+      <div class="container">
+        <form  action="/update/<%= update.Beneficiary_id %>" method="post">
+        <div class="mb-3">
+          <label for="vname" class="form-label">Vaccine Name</label>
+          <select name="VACCINE_TYPE" id="vname" class="form-select">
+
+         <option value="COVAXIN" <% 
+         if(update.VACCINE_TYPE === 'COVAXIN'){ %>
+        selected <%} %>>Covaxin</option>
+        <option value="COVISHIELD" <% 
+         if(update.VACCINE_TYPE === 'COVISHIELD'){ %>
+        selected <%} %>>Covishield</option>
+        <option value="PFIZER" <% 
+         if(update.VACCINE_TYPE === 'PFIZER'){ %>
+        selected <%} %>>Pfizer</option>
+        <option value="ASTRAZENECA" <% 
+         if(update.VACCINE_TYPE === 'ASTRAZENECA'){ %>
+        selected <%} %>>AstraZeneca</option>
+        <option value="SPUTNIK-V" <% 
+         if(update.VACCINE_TYPE === 'SPUTNIK-V'){ %>
+        selected <%} %>>Sputnik-V</option>
+      </select>        
+      </div>
+        <div class="mb-3">
+          <label for="vdate" class="form-label">Vaccination Date</label>
+          <input type="date" class="form-control" id="vdate" name="VACCINATION_DATE">
+        </div>
+        <div class="mb-3">
+            <label for="dose" class="form-label">Vaccine Dose</label>
+            <select name="VACCINE_DOSE" id="dose" class="form-select">
+         <option value="Dose 1" <% 
+         if(update.VACCINE_DOSE === 'Dose 1'){ %>
+        selected <%} %>>Dose 1</option>
+        <option value="Dose 2" <% 
+         if(update.VACCINE_DOSE === 'Dose 2'){ %>
+        selected <%} %>>Dose 2</option>
+        <option value="Precaution Dose" <% 
+         if(update.VACCINE_DOSE === 'Precaution Dose'){ %>
+        selected <%} %>>Precaution/Booster Dose</option>
+    </select>
+            </div>
+          <div class="mb-3">
+            
+            <label for="status" class="form-label">Status</label>
+        <select name="VACCINATION_STATUS" id="status" class="form-select">
+        <option value="Partially Vaccinated" <% 
+         if(update.VACCINATION_STATUS === 'Partially Vaccinated'){ %>
+        selected <%} %>>Partially Vaccinated</option>
+        <option value="Fully Vaccinated" <% 
+         if(update.VACCINATION_STATUS === 'Fully Vaccinated'){ %>
+        selected <%} %>>Fully Vaccinated</option>
+        <option value="Fully vaccinated with Precaution Dose" <% 
+         if(update.VACCINATION_STATUS === 'Fully vaccinated with Precaution Dose'){ %>
+        selected <%} %>>Fully vaccinated with.Precaution Dose </option>
+        </select>
+            </div>
+
+          <div class="mb-3">
+            <label for="duedate" class="form-label">Next Dose Date</label>
+            <input type="date" class="form-control" id="duedate" name="NEXT_DOSEDATE">
+          </div>
+        <button type="submit" id="btn" class="btn btn-primary">Update</button>
+        <br><br>
+        <a href="/centreupdate/<%= update.Beneficiary_id %>" class="btn btn-primary" style="width: 200px;">Next</a>
+
+      </form>
+    </div>
+
+    <% }) %>
+      <style>
+        .mb-3{
+            width: 300px;
+        }
+        #btn{
+            width: 200px;
+        }
+        .h1{
+            margin-top: 80px;
+            margin-left: 550px;
+        }
+        .container{
+            display: flex;
+            background-color: rgb(4, 159, 236);
+            width: 50%;
+            justify-content: center;
+            border-radius: 50px;
+         
+                  }
+                  .form-label{
+                    text-decoration: solid;
+                    color: rgb(238, 238, 238);
+                  }
+      </style>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

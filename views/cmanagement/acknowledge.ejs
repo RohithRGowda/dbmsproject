@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download</title>   
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+ 
+
+</head>
+<body  style="background-color: #ffffff;">
+    
+        <% acknowledgement.forEach(ack=> 
+         { %>
+            <div>
+            <img class="img" src="/photo.jpg" alt="Ministry of health">
+
+            <h3 class="h1">Certificate for Covid 19 vaccination</h3>
+          <h6 style="margin-left: 280px;color: rgb(5, 71, 213) ;">Issued by Ministry of Health and Family Welfare,Govt of India</h6>
+            <hr style="width: 65%; border: 1px solid Black; margin-left: 200px;">
+
+            <div class="div">Beneficiary Details</div>
+            <table  style="width:70% ;margin-left:200px" >
+
+            <tr>
+                 <th>Beneficiary ID</th>
+                 <td><%= ack.Beneficiary_id %></td>
+             </tr>
+             <tr>
+                 <th>Beneficiary Name</th>
+                 <td><%= ack.First_name +" "+ ack.Last_name %></td>
+             </tr>
+             <tr>
+                 <th>Age</th>
+                 <td><%= ack.Age %></td>
+             </tr>
+             <tr>
+                 <th>Gender</th>
+                 <td><%= ack.Gender %></td>
+             </tr>
+             <tr>
+                 <th>contact No</th>
+                 <td><%= ack.contact_number %></td>
+             </tr>
+             <tr>
+                 <th>Address</th>
+                 <td><%= ack.Address_ %></td>
+             </tr>
+            </table> 
+            <hr style="width: 65%; border: 1px solid Black; margin-left: 200px;">
+
+             <div class="div">Vaccination Details</div>
+             <table style="width:70% ;margin-left:200px" >
+                <tr>
+                 <th>Vaccine Name</th>
+                 <td><%= ack.VACCINE_TYPE %></td>
+             </tr>
+         <tr>
+           <th>Vaccination Date</th>
+              <td><%= ack.VACCINATION_DATE %></td>
+         </tr>
+         <tr>
+             <th>Vaccine Dose</th>
+             <td><%= ack.VACCINE_DOSE %></td>
+         </tr>
+        
+         <tr>
+             <th>Status</th>
+             <td><%= ack.VACCINATION_STATUS %></td>
+         </tr>
+         <tr>
+             <th>Next Dose Due Date</th>
+             <td><%= ack.NEXT_DOSEDATE %></td>
+         </tr>
+            </table>
+
+     <hr style="width: 65%; border: 1px solid Black; margin-left: 200px;">
+
+            <div class="div">Centre Details</div>
+            <table style="width:70% ;margin-left:200px">
+                <tr>
+             <th>Vaccine Centre</th>
+             <td><%= ack.CENTER_NAME %></td>
+         </tr>
+         <tr>
+             <th>Location</th>
+             <td><%= ack.Location %></td>
+         </tr>
+         <tr>
+             <th>Division</th>
+             <td><%= ack.CENTER_DIVISION %></td>
+         </tr>
+        </table>
+        <hr style="width: 65%; border: 1px solid Black; margin-left: 200px;">
+
+            </div>
+            <br> <br>
+            <div>
+            <button onclick="window.location.href='/vaccinedetails/<%= ack.Beneficiary_id %>'" class="btn btn-danger" style="margin-left: 200px; width: 100px;">Go back</button>
+            <button onclick="window.print()" class=" btn btn-primary" style="width: 100px;margin-left: 400px;">Print</button>
+            </div>
+         <% }) %>
+        <style>
+ .img{
+ background-color: #ffffff;
+ width: 300px;
+ margin-left: 350px;
+ margin-top: 100px;
+}
+.h1{
+    margin-left: 200px;
+    color:rgb(5, 71, 213)
+}
+.div{
+    margin-left: 200px;
+    text-decoration: underline rgb(8, 75, 231);
+    color: blue;
+}
+</style>
+        
+</body>
+</html>

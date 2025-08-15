@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>centre Update</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+<body style="background-color: rgb(182, 248, 247);">
+    <h1 class="h1">Update Centre</h1>
+    <br>
+    <% vcupdate.forEach(update => 
+    { %>
+        <div class="container">
+        <form  action="/centreupdate/<%= update.Beneficiary_id %>" method="post">
+        <div class="mb-3">
+          <label for="vcname" class="form-label">Centre Name</label>
+          <input type="text" class="form-control" id="vcname" value="<%= update.CENTER_NAME %>" name="CENTER_NAME">
+          </div>
+          <div class="mb-3">
+          <label for="vcloc" class="form-label">Location</label>
+          <input type="text" class="form-control" id="vcloc" value="<%= update.Location %>" name="Location">
+          </div>
+          <div class="mb-3">
+            <label for="division" class="form-label">Centre Division</label>
+            <select name="CENTER_DIVISION" id="dose" class="form-select">
+         <option value="Banglore North" <% 
+         if(update.CENTER_DIVISION === 'Banglore North'){ %>
+        selected <%} %>>Banglore North</option>
+        <option value="Banglore South " <% 
+         if(update.CENTER_DIVISION === 'Banglore South'){ %>
+        selected <%} %>>Banglore South</option>
+        <option value="Banglore Central" <% 
+         if(update.CENTER_DIVISION === 'Banglore Central'){ %>
+        selected <%} %>>Banglore Central</option>
+        <option value="Banglore Rural" <% 
+         if(update.CENTER_DIVISION === 'Banglore Rural'){ %>
+        selected <%} %>>Banglore Rural</option>
+    </select>
+            </div>
+    <button class="btn btn-primary" id="btn">Update</button>
+        </form>
+        </div>
+    <% }) %>
+    <style>
+.mb-3{
+            width: 300px;
+        }        
+        #btn{
+            width: 200px;
+        }
+        .h1{
+            margin-top: 150px;
+            margin-left: 580px;
+        }
+        .container{
+            display: flex;
+            background-color: rgb(4, 159, 236);
+            width: 40%;
+            justify-content: center;
+            border-radius: 50px;
+         
+                  }
+      </style>
+</body>
+</html>

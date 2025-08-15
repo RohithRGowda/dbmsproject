@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+
+    <a href="/" class="logo">C<span class="fas fa-virus"></span>vid-19 VMS</a>
+
+    <div id="menu" class="fas fa-bars"></div>
+
+    <nav class="navbar">
+        <a class="active" href="/">home</a>
+        <a href="/#prevent">prevent</a>
+        <a href="/#symptoms">symptoms</a>
+        <a href="/#precautions">precautions</a>
+        <a href="/#doctor">doctor</a>
+        <a href="/#hand-wash">hand-wash</a>
+    </nav>
+
+</header>
+  
+  <div class="flex-container">
+  <h2  style="margin-top: 100px;">Register Here!</h2>
+  <br>
+    <form action="/cregistration" method="POST">
+
+        <div class="form-group">
+            <label for="name" class="col-form-label">Enter Username :</label>
+            <input class="custom-input" type="text" id="name" required  placeholder="username" name="U_Name">
+        
+          </div>
+          
+          <div class="form-group">
+            <label for="email" class="col-form-label">Enter EmaiId  :</label>
+            <input class="custom-input" type="text" id="email" placeholder="email" required name="U_email">
+            
+          </div>
+         
+          <div class="form-group">
+            <label for="passwd" class="col-form-label">Enter Password :</label>
+            <input class="custom-input" type="password" id="passwd" placeholder="password" required name="U_password">
+            
+          </div>
+          <br>
+          <button id="btn" class="btn btn-success mb-3" >Register</button>
+  <br>
+  <a href="/clogin" class="btn btn-primary " id="link">Already Registered!!</a>
+
+       <% if (locals.emailerrormsg||locals.passwderrmsg) { %>
+        
+           <p style="font-size: 16px;
+           color: red; animation-duration: 10ms ;"><%=locals.emailerrormsg|| locals.passwderrmsg %></p>
+          <% } %>
+    
+    </form>
+  </div>
+
+<br><br>
+<br><br>
+
+  <div class="footer">
+
+    <div class="box-container">
+
+        <div class="box">
+            <h3>about us</h3>
+            <p>At Covid-19 VMS, we are dedicated to combating the COVID-19 pandemic through strategic management, innovative solutions, and unwavering commitment to public health. Founded in response to the global crisis, our organization brings together a diverse team of experts from various fields including healthcare, epidemiology, data analysis, and public policy.</p>
+        </div>
+
+       
+
+        <div class="box">
+            <h3>quick links</h3>
+            <a href="/">home</a>
+            <a href="/#prevent">prevent</a>
+            <a href="#">symptoms</a>
+            <a href="#">precautions</a>
+            <a href="#">doctor</a>
+            <a href="#">hand-wash</a>
+        </div>
+
+        <div class="box">
+            <h3>follow us</h3>
+            <a href="https://www.facebook.com/WHO">facebook</a>
+            <a href="https://twitter.com/intent/follow?source=followbutton&variant=1.0&screen_name=who">twitter</a>
+            <a href="https://instagram.com/who">instagram</a>
+            <a href="https://www.linkedin.com/company/world-health-organization">linkedin</a>
+            <a href="https://www.youtube.com/user/who?sub_confirmation=1">youtube</a>
+        </div>
+
+    </div>
+
+    <h1 class="credit"> created by  &copy; copyright @ 2021 </h1>
+
+</div>
+
+<style>
+    .form-group{
+      margin-bottom: 10px;
+      display: grid;
+      width: 300px;
+      font-size: 20px;
+      align-items: center;
+      
+                 } 
+                 body{
+                  background-image: url('co19.webp');
+                  background-repeat:no-repeat;
+                  background-size: 100%;
+                  
+                 }
+                
+                 .col-form-label{
+                  color:rgb(13, 59, 82);
+                  
+                 }
+                 .custom-input{
+                  border-color: cyan;
+                 }
+                 .custom-input:hover{
+                  border-color: aqua;
+                  box-shadow: 0 5px 10px aqua;
+                 }
+                 .custom-input:focus{
+                  outline: none;
+                 }
+              #btn{
+                font-size: 15px;
+      width: 300px;
+      height: 30px;
+          }  
+          #link{
+              width: 300px;
+              height: 30px;
+              font-size: 15px;
+          } 
+             .flex-container{
+                display: flex;
+                flex-wrap: wrap;
+                flex-direction: column;
+                align-items: center;
+                margin-top: 100px;
+           }           
+                </style>
+</body>
+</html>

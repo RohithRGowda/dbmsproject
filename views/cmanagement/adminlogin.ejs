@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <header>
+
+        <a href="/" class="logo">C<span class="fas fa-virus"></span>vid-19 VMS</a>
+    
+        <div id="menu" class="fas fa-bars"></div>
+    
+        <nav class="navbar">
+            <a class="active" href="/">home</a>
+            <a href="/#prevent">prevent</a>
+            <a href="/#symptoms">symptoms</a>
+            <a href="/#precautions">precautions</a>
+            <a href="/#doctor">doctor</a>
+            <a href="/#hand-wash">hand-wash</a>
+        </nav>
+    
+    </header>
+    <div>
+    <h1 class="h1">Admin Login!</h1>
+    <br>
+    <form  action="/admin" method="post">
+        <div class="mb-3">
+          <label for="aname" class="form-label">Admin ID*</label>
+          <input type="text" name="Admin_name" id="aname" placeholder=" Enter admin id" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="apasswd" class="form-label">Password*</label>
+                <input type="password" name="Admin_passswd" placeholder=" Enter password" id="apasswd" class="form-control" required>
+                  </div>
+<br>
+            <button class="btn btn-primary" id="btn">Login</button>
+            <br>
+            <br>
+            <% if (locals.fail) { %>
+          
+                <p style="
+               font-size:16px;margin-left: 550px; color: red;animation:fadeOut 2s linear forwards" ><%=locals.fail%></p>
+               <% } %>
+
+            </div>
+        </form>
+    </div>
+               <br>
+    <br>
+    <br><br>
+    <br>
+    <div class="footer">
+
+        <div class="box-container">
+    
+            <div class="box">
+                <h3>about us</h3>
+                <p>At Covid-19 VMS, we are dedicated to combating the COVID-19 pandemic through strategic management, innovative solutions, and unwavering commitment to public health. Founded in response to the global crisis, our organization brings together a diverse team of experts from various fields including healthcare, epidemiology, data analysis, and public policy.</p>
+            </div>
+    
+           
+    
+            <div class="box">
+                <h3>quick links</h3>
+                <a href="/">home</a>
+                <a href="/#prevent">prevent</a>
+                <a href="/#symptoms">symptoms</a>
+                <a href="/#precautions">precautions</a>
+                <a href="/#doctor">doctor</a>
+                <a href="/#hand-wash">hand-wash</a>
+            </div>
+    
+            <div class="box">
+                <h3>follow us</h3>
+                <a href="https://www.facebook.com/WHO">facebook</a>
+                <a href="https://twitter.com/intent/follow?source=followbutton&variant=1.0&screen_name=who">twitter</a>
+                <a href="https://instagram.com/who">instagram</a>
+                <a href="https://www.linkedin.com/company/world-health-organization">linkedin</a>
+                <a href="https://www.youtube.com/user/who?sub_confirmation=1">youtube</a>
+            </div>
+    
+        </div>
+        <h1 class="credit"> created by  &copy; copyright @ 2021 </h1>
+    </div>
+            <style>
+                .mb-3{
+                   width: 300px;
+                   margin-left: 550px;
+                   font-size: 20px;
+                }
+                #btn{
+                   margin-left: 550px;
+                   width: 250px;
+                   height: 30px;
+                   font-size: 16px;
+                }
+                .h1{
+                  margin-left: 550px;
+                   margin-top: 200px;
+                   font-size: 30px;
+                }
+                .form-control{
+                    font-size: 16px;
+                }
+                @keyframes fadeOut {
+                0% ,100%{
+                    opacity:1;
+                }
+                100%{
+                    opacity: 0;
+                    visibility: hidden;
+                }
+                }   
+                body{
+        background-image: url('co19.webp');
+        background-repeat:no-repeat;
+        background-size: 100%;
+        
+       
+   }
+   .footer{
+    margin-bottom: 0%;
+   }
+   .form-control{
+    height: 35px;
+   }
+             </style>
+
+
+    
+</body>
+</html>

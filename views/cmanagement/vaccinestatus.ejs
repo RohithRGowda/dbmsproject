@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vaccinestatus</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+   <header>
+
+      <a href="/" class="logo">C<span class="fas fa-virus"></span>vid-19 VMS</a>
+  
+      <div id="menu" class="fas fa-bars"></div>
+  
+      <nav class="navbar">
+          <a class="active" href="/pdetails">New Details</a>
+          <a href="/viewpatientdetails">View Details</a>
+          <a href="/admin">Admin</a>
+          <a href="/phistory">Patient History</a>
+         
+      </nav>
+  
+  </header>
+    <h1 class="h1">Vaccination status</h1>
+<form action="/vaccinestatus" method="post">
+    <div class="mb-3">
+ <label for="vpatid" class="form-label">Patient ID :</label>
+ <input type="text" class="form-control" id="vpatid"  placeholder="patientid" name="BENEFICIARY_ID" value="<%= locals.prevrecord.Beneficiary_id %>">                   
+    </div>
+
+    <div class="mb-3">
+  <label for="cid" class="form-label">Centre ID :</label>
+  <input type="text" id="cid" class="form-control" placeholder="centreid" name="CENTER_ID" value="<%= locals.prevcenterid.CENTER_ID %>">                   
+    </div>
+   
+    <div class="mb-3">
+      <label for="vdose" class="form-label">Vaccine Type :</label>
+      <select name="VACCINE_TYPE" id="vdose" class="form-select">
+         <option value="">--Select--</option>
+         <option value="COVAXIN">Covaxin</option>
+         <option value="COVISHIELD">Covishield</option>
+         <option value="PFIZER">Pfizer</option>
+         <option value="ASTRAZENECA">AstraZeneca</option>
+         <option value="SPUTNIK-V">Sputnik-V</option>
+      </select>
+    </div>
+   
+    <div class="mb-3">
+ <label for="vdate" class="form-label">Vaccination Date:</label>
+  
+ <input type="date" class="form-control" id="vdate" required  name="VACCINATION_DATE">                   
+ 
+</div>
+
+  <div class="mb-3">
+    <label for="vdose" class="form-label">Vaccination Dose :</label>
+    <select name="VACCINE_DOSE" id="vdose" class="form-select">
+       <option value="">--Select--</option>
+       <option value="Dose 1">Dose 1</option>
+       <option value="Dose 2">Dose 2</option>
+       <option value="Precaution Dose">Precaution/Booster Dose</option>
+    </select>
+  </div>
+  
+
+   <div class="mb-3">
+    <label for="vstatus" class="form-label">Vaccination Status</label>
+    <select name="VACCINATION_STATUS" id="vstatus" class="form-select">
+        <option value="">--Select--</option>
+        <option value="Partially Vaccinated">Partially Vaccinated</option>
+        <option value="Fully Vaccinated">Fully Vaccinated</option>
+        <option value="Fully vaccinated with Precaution Dose">Fully vaccinated with Precaution Dose</option>
+
+    </select>
+   </div>
+   <div class="mb-3">
+    <label for="nvdate" class="form-label">Next Dose Due Date:</label>
+     
+    <input type="date" class="form-control" id="nvdate"  name="NEXT_DOSEDATE" >                   
+   </div>
+<br>
+   <button class="btn btn-primary" id="btn">Submit</button>
+</form>
+<div class="footer">
+   <h1 class="credit"> created by  &copy; copyright @ 2021 </h1>
+
+</div>
+<style>
+  body{
+    background-image: url('co19.webp');
+    background-size: 100%;
+    background-repeat: no-repeat;
+}
+.credit{
+    margin-top: 70px;
+}
+.mb-3{
+                   width: 300px;
+                   margin-left: 450px;
+                   font-size: 20px;
+                }
+                #btn{
+                   margin-left: 450px;
+                   width: 300px;
+                   height: 40px;
+                }
+                .form-control, .form-select{
+                    height: 30px;
+                    font-size: 15px;
+                }
+                .h1{
+    margin-top: 100px;
+    margin-left: 450px;
+    font-size: 35px;
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

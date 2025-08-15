@@ -1,0 +1,1 @@
+INSERT INTO vaccine_center(PATID ,CENTER_NAME,Location,CENTER_DIVISION) VALUES(?,?,?,?)
